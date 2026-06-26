@@ -1,0 +1,192 @@
+"use client";
+import React, { useEffect, useState } from 'react';
+import { 
+  Scale, 
+  ShieldAlert, 
+  Briefcase, 
+  Database, 
+  Lock, 
+  AlertOctagon, 
+  Landmark,
+  FileText
+} from 'lucide-react';
+
+const TermSection = ({ title, icon: Icon, children, delay }) => (
+  <div 
+    className="opacity-0 animate-fade-in-up group relative overflow-hidden rounded-2xl border border-gray-900 bg-[#0a0a0a] p-6 md:p-8 hover:border-[#00E676]/30 transition-colors duration-500" 
+    style={{ 
+      animationDelay: `${delay}ms`, 
+      animationFillMode: 'forwards' 
+    }}
+  >
+   
+    <div className="absolute inset-0 bg-linear-to-br from-[#00E676]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+
+    <div className="relative z-10 flex flex-col md:flex-row md:items-start gap-4 md:gap-6 mb-6">
+      <div className="inline-flex p-3 rounded-xl bg-black border border-gray-800 group-hover:border-[#00E676]/50 transition-colors duration-500 shadow-sm">
+        <Icon className="w-6 h-6 text-[#00E676]" />
+      </div>
+      <div className="flex-1 mt-1">
+        <h2 className="text-xl md:text-2xl font-bold text-white tracking-wide">{title}</h2>
+      </div>
+    </div>
+    <div className="relative z-10 text-gray-400 leading-relaxed text-sm md:text-base">
+      {children}
+    </div>
+  </div>
+);
+
+const SubSection = ({ title, children, isHighlighted = false }) => (
+  <div className={`pl-4 border-l-2 ${isHighlighted ? 'border-[#00E676]' : 'border-gray-800'}`}>
+    <h3 className="text-white font-semibold mb-2">{title}</h3>
+    <p>{children}</p>
+  </div>
+);
+
+export default function Termofuse() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-black text-gray-300 font-sans selection:bg-[#00E676] selection:text-black pb-24">
+      
+      {/* Inline styles for custom animations */}
+      <style dangerouslySetInnerHTML={{__html: `
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-fade-in-up {
+          animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .bg-grid-pattern {
+          background-image: linear-gradient(to right, #111 1px, transparent 1px),
+                            linear-gradient(to bottom, #111 1px, transparent 1px);
+          background-size: 40px 40px;
+        }
+      `}} />
+
+      {}
+      <div className="relative border-b border-gray-900 bg-black pt-32 pb-16 overflow-hidden">
+        <div className="absolute inset-0 bg-grid-pattern opacity-30" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#00E676]/10 blur-[120px] rounded-full pointer-events-none" />
+        
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div 
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#00E676]/30 bg-[#00E676]/10 text-[#00E676] text-xs font-semibold tracking-widest uppercase mb-6 opacity-0 animate-fade-in-up"
+            style={{ animationDelay: '100ms', animationFillMode: 'forwards' }}
+          >
+            <FileText className="w-3.5 h-3.5" />
+            Effective Date: May 2026
+          </div>
+          
+          <h1 
+            className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6 opacity-0 animate-fade-in-up"
+            style={{ animationDelay: '200ms', animationFillMode: 'forwards' }}
+          >
+            Meridian Data Syndicates
+            <span className="block mt-2 text-gray-500 text-3xl md:text-4xl">Terms of Use</span>
+          </h1>
+          
+          <p 
+            className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto opacity-0 animate-fade-in-up"
+            style={{ animationDelay: '300ms', animationFillMode: 'forwards' }}
+          >
+            Please read these Terms of Use ("Terms") carefully before accessing or using the Meridian platform, data feeds, telemetry streams, and risk-modeling interfaces (collectively, the "Platform"). By accessing or using the Platform, you agree to be bound by these Terms.
+          </p>
+        </div>
+      </div>
+
+      {}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-8">
+        
+        <TermSection title="1. Independent Non-Advisory & Anti-Broker Disclaimer" icon={ShieldAlert} delay={400}>
+          <div className="space-y-6">
+            <SubSection title="1.1 No Investment Advice" isHighlighted={true}>
+              Meridian is an independent data aggregation, analysis, and risk-modeling consultancy platform. Content, metrics, risk scores, summaries, and telemetry streams generated by the Platform are for informational and risk-auditing purposes only and do not constitute licensed financial, investment, legal, or tax advice.
+            </SubSection>
+            <SubSection title="1.2 No Brokerage Services">
+              Meridian is not a real estate brokerage, property agent, or transaction intermediary. We do not represent buyers, sellers, lenders, or developers, nor do we negotiate transactions or market real estate assets under the Real Estate (Regulation and Development) Act (RERA), 2016, or any other statutory authority.
+            </SubSection>
+            <SubSection title="1.3 Independent Evaluation">
+              The User assumes sole responsibility for any capital deployment, investment, or divestment decisions. All investment strategies and asset allocations are executed strictly at the User’s own risk.
+            </SubSection>
+          </div>
+        </TermSection>
+
+        <TermSection title="2. Sophisticated User & Allocator Warranty" icon={Briefcase} delay={500}>
+          <div className="space-y-6">
+            <SubSection title="2.1 Institutional Capacity" isHighlighted={true}>
+              By accessing the Platform, the User warrants and represents that they are an institutional investor, corporate entity, family office asset manager, or a sophisticated private allocator possessing the financial acumen, experience, and legal capacity to independently evaluate high-ticket commercial and residential real estate risks.
+            </SubSection>
+            <SubSection title="2.2 Due Diligence Requirement">
+              The User agrees not to rely solely on Meridian data streams for the deployment of capital and acknowledges the necessity of conducting independent, comprehensive physical and legal due diligence.
+            </SubSection>
+          </div>
+        </TermSection>
+
+        {}
+        <TermSection title="3. Data Integrity and 'As-Is' Provision" icon={Database} delay={600}>
+          <div className="space-y-6">
+            <SubSection title="3.1 Sourcing" isHighlighted={true}>
+              The Platform programmatically compiles, structures, and parses public records, municipal registries, corporate filings (MCA21), transaction ledgers (IGR/Sub-Registrar), judicial repositories (e-Courts/NJDG), and other regulatory disclosures.
+            </SubSection>
+            <SubSection title="3.2 No Warranty of Accuracy">
+              Meridian provides all analytics and aggregated data on an "as-is" and "as-available" basis. Meridian makes no express or implied warranties regarding the absolute accuracy, completeness, timeliness, or error-free nature of the underlying information.
+            </SubSection>
+            <SubSection title="3.3 Government Data Latency">
+              Meridian shall not be held liable for delayed updates, systemic omissions, or errors present within official municipal, state, or central government databases, or for any subsequent business disruptions caused by such dependencies.
+            </SubSection>
+          </div>
+        </TermSection>
+
+        <TermSection title="4. Intellectual Property & Anti-Scraping Protections" icon={Lock} delay={700}>
+          <div className="space-y-6">
+            <SubSection title="4.1 Proprietary Rights" isHighlighted={true}>
+              All custom algorithms, risk-scoring models, data pipeline architectures, telemetry layouts, user-interface configurations, and synthesized risk reports are the exclusive intellectual property of Meridian.
+            </SubSection>
+            <SubSection title="4.2 Restrictions on Use">
+              The User is granted a non-exclusive, non-transferable, revocable license to view and utilize the data for internal risk assessment only.
+            </SubSection>
+            <SubSection title="4.3 Prohibition on Automated Extraction">
+              The User shall not use, and shall not permit any third party to use, automated scripts, bots, spiders, scrapers, or indexers to extract bulk data, code, or synthesis analytics from the Platform. <strong className="text-white font-medium">Systematic downloading, reverse-engineering, or commercial redistribution of Meridian intelligence streams is strictly prohibited</strong> and will result in immediate account termination and legal action.
+            </SubSection>
+          </div>
+        </TermSection>
+
+        {}
+        <TermSection title="5. Limitation of Liability" icon={AlertOctagon} delay={800}>
+          <div className="space-y-6">
+            <SubSection title="5.1 Exclusion of Damages" isHighlighted={true}>
+              To the maximum extent permitted by applicable law, in no event shall Meridian, its parent entity, directors, developers, or affiliates be liable for any direct financial loss, lost profits, investment underperformance, deployment failures, or any indirect, incidental, special, or consequential damages arising out of or in connection with the use of the Platform.
+            </SubSection>
+            <SubSection title="5.2 Liability Cap">
+              Meridian’s total cumulative financial liability for any claim arising out of these Terms or the use of the Platform shall be strictly capped at the fees paid by the User to Meridian during the twelve (12) month period immediately preceding the event giving rise to the liability.
+            </SubSection>
+          </div>
+        </TermSection>
+
+        <TermSection title="6. Governing Law and Jurisdiction" icon={Landmark} delay={900}>
+          <div className="space-y-6">
+            <SubSection title="6.1 Applicable Law" isHighlighted={true}>
+              These Terms shall be governed by and construed in accordance with the laws of India.
+            </SubSection>
+            <SubSection title="6.2 Jurisdiction">
+              Any dispute, controversy, or claim arising out of or relating to these Terms shall be subject to the exclusive jurisdiction of the courts located in Gurugram / New Delhi, India.
+            </SubSection>
+          </div>
+        </TermSection>
+
+      </div>
+    </div>
+  );
+}
